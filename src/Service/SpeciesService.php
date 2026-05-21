@@ -22,15 +22,31 @@ readonly class SpeciesService
         if (empty($words)) {
             return [];
         }
-        $searchTerm = '+' . implode(" +", $words);
-        $sql = <<<SQL
-                SELECT scientific_name_id as taxonID, scientific_name as scientificName, scientific_name_no_author as taxonName
-                FROM herbar_view.view_scientificName_mtrlzd
-                WHERE
-                    MATCH(scientific_name) against(:searchTerm IN BOOLEAN MODE)
-                    OR MATCH(scientific_name_no_author) against(:searchTerm IN BOOLEAN MODE)
-                ORDER BY scientificName
+        $searchTerm = str_replace(' ', '% ', $term) . '%';
+
+        if (count($words) <= 2) {
+            $sql = <<<SQL
+                    SELECT
+                        scientific_name_id AS taxonID,
+                        scientific_name AS scientificName,
+                        scientific_name_no_author AS taxonName
+                    FROM herbar_view.view_scientificName_mtrlzd
+                    WHERE
+                        LOWER(scientific_name_no_author) LIKE :searchTerm
+                    ORDER BY scientificName
                 SQL;
+        } else {
+            $sql = <<<SQL
+                    SELECT
+                        scientific_name_id AS taxonID,
+                        scientific_name AS scientificName,
+                        scientific_name_no_author AS taxonName
+                    FROM herbar_view.view_scientificName_mtrlzd
+                    WHERE
+                        LOWER(scientific_name) LIKE :searchTerm
+                    ORDER BY scientificName
+                SQL;
+        }
 
         if ($onlyIds) {
             return $this->entityManager
