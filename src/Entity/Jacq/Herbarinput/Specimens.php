@@ -239,7 +239,7 @@ class Specimens
             if ($this->image || $this->imageObservation) {
                 if ($this->imageObservation && $this->image) {
                     return "spec_obs.png";
-                } elseif ($this->imageObservation && !$this->image) {
+                } elseif ($this->imageObservation && !$this->image) {// @phpstan-ignore booleanNot.alwaysTrue
                     return "obs.png";
                 } else {
                     return "camera.png";
