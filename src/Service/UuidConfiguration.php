@@ -6,7 +6,7 @@ namespace JACQ\Service;
 
 readonly class UuidConfiguration
 {
-    public function __construct(protected(set) string $endpoint, protected(set) string $secret, protected(set) string $prefix)
+    public function __construct(public protected(set) string $endpoint, public protected(set) string $secret, public protected(set) string $prefix)
     {
     }
 
