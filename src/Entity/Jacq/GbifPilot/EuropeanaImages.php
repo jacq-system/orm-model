@@ -19,4 +19,6 @@ class EuropeanaImages
     #[ORM\Column(name: 'filesize')]
     public protected(set) int $filesize;
 
+    #[ORM\Column(name: 'url', nullable: true)]
+    public protected(set) ?string $url;
 }
