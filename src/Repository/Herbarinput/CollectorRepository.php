@@ -57,8 +57,8 @@ class CollectorRepository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('c')
             ->select('c.id')
-            ->andWhere('c.name LIKE :value')
-            ->setParameter('value', $prefix . '%')
+            ->andWhere('LOWER(c.name) LIKE :value')
+            ->setParameter('value', strtolower($prefix) . '%')
             ->getQuery()
             ->getSingleColumnResult();
     }

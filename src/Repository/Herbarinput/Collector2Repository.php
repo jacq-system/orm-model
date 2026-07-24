@@ -6,16 +6,16 @@ namespace JACQ\Repository\Herbarinput;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
-use JACQ\Entity\Jacq\Herbarinput\Collector;
+use JACQ\Entity\Jacq\Herbarinput\Collector2;
 
 /**
- * @extends ServiceEntityRepository<Collector>
+ * @extends ServiceEntityRepository<Collector2>
  */
 class Collector2Repository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Collector::class);
+        parent::__construct($registry, Collector2::class);
     }
 
 
@@ -26,8 +26,8 @@ class Collector2Repository extends ServiceEntityRepository
     {
         return $this->createQueryBuilder('c')
             ->select('c.id')
-            ->andWhere('c.name LIKE :value')
-            ->setParameter('value', '%' . $prefix . '%')
+            ->andWhere('LOWER(c.name) LIKE :value')
+            ->setParameter('value', '%' . strtolower($prefix) . '%')
             ->getQuery()
             ->getSingleColumnResult();
     }
