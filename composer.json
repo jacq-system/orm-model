@@ -24,7 +24,7 @@
     "symfony/http-client": "^8",
     "symfony/http-foundation": "^8",
     "doctrine/doctrine-bundle": "^3",
-    "guzzlehttp/guzzle": "^7",
+    "guzzlehttp/guzzle": "^8",
     "nyholm/psr7": "^1"
   },
   "config": {

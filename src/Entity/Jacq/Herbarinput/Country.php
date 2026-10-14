@@ -38,6 +38,6 @@ class Country
      * @var Collection<int, Institution>
      */
     #[ORM\OneToMany(targetEntity: Institution::class, mappedBy: "country")]
-    #[ORM\OrderBy(["IHDescription" => "ASC"])]
+    #[ORM\OrderBy(["IHDescription" => \SortDirection::Ascending])]
     public protected(set) Collection $institutions;
 }

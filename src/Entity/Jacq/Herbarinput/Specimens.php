@@ -7,8 +7,8 @@ namespace JACQ\Entity\Jacq\Herbarinput;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
-use Doctrine\Common\Collections\Order;
 use Doctrine\ORM\Mapping as ORM;
+use \SortDirection;
 use JACQ\Repository\Herbarinput\SpecimensRepository;
 
 #[ORM\Entity(repositoryClass: SpecimensRepository::class)]
@@ -161,7 +161,7 @@ class Specimens
      * @var Collection<int, Typus>
      */
     #[ORM\OneToMany(targetEntity: Typus::class, mappedBy: 'specimen')]
-    #[ORM\OrderBy(["date" => "DESC"])]
+    #[ORM\OrderBy(["date" => SortDirection::Descending])]
     public protected(set) Collection $typus;
 
     /**
@@ -175,7 +175,7 @@ class Specimens
      * @var Collection<int, StableIdentifier>
      */
     #[ORM\OneToMany(targetEntity: StableIdentifier::class, mappedBy: 'specimen')]
-    #[ORM\OrderBy(['createdAt' => 'DESC'])]
+    #[ORM\OrderBy(['createdAt' => SortDirection::Descending])]
     public protected(set) Collection $stableIdentifiers;
 
     //TODO performance killer
@@ -398,9 +398,9 @@ class Specimens
      */
     public function getVisibleStableIdentifiers(): Collection
     {
-        $criteria = Criteria::create(true)
+        $criteria = Criteria::create()
             ->where(Criteria::expr()->eq('visible', true))
-            ->orderBy(['createdAt' => Order::Ascending]);
+            ->orderBy(['createdAt' => SortDirection::Ascending]);
 
         return $this->stableIdentifiers->matching($criteria);
     }
