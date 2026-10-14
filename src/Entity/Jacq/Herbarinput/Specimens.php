@@ -8,8 +8,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\Criteria;
 use Doctrine\ORM\Mapping as ORM;
-use \SortDirection;
 use JACQ\Repository\Herbarinput\SpecimensRepository;
+use SortDirection;
 
 #[ORM\Entity(repositoryClass: SpecimensRepository::class)]
 #[ORM\Table(name: 'tbl_specimens', schema: 'herbarinput')]
