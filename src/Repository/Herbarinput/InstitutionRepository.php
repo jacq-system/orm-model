@@ -48,6 +48,7 @@ class InstitutionRepository extends ServiceEntityRepository
      * `source_id_fk` by the underlying view) and therefore the same value which
      * `tbl_management_collections.source_id` refers to.
      *
+     * @return mixed[]
      */
     public function getPublicAll(): array
     {
@@ -62,6 +63,7 @@ class InstitutionRepository extends ServiceEntityRepository
     /**
      * One institution published through the public API, null if it does not exist.
      *
+     * @return mixed[]
      */
     public function getPublicById(int $id): ?array
     {
@@ -86,6 +88,7 @@ class InstitutionRepository extends ServiceEntityRepository
     /**
      * @param array<string,mixed> $row
      *
+     * @return mixed[]
      */
     private function normalizePublicRow(array $row): array
     {

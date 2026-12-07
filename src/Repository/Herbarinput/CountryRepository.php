@@ -30,7 +30,7 @@ class CountryRepository extends ServiceEntityRepository
      * Ordered by name, the ID breaks ties; the collation of the column defines
      * how names compare, so it should be a Unicode aware one such as
      * `utf8mb4_uca1400_ai_ci` or `utf8mb4_unicode_ci`.
-     *
+     * @return mixed[]
      */
     public function getPublicAll(): array
     {
@@ -45,6 +45,7 @@ class CountryRepository extends ServiceEntityRepository
     /**
      * One country published through the public API, null if it does not exist.
      *
+     * @return mixed[]
      */
     public function getPublicById(int $countryId): ?array
     {
@@ -69,6 +70,7 @@ class CountryRepository extends ServiceEntityRepository
     /**
      * @param array<string,mixed> $row
      *
+     * @return mixed[]
      */
     private function normalizePublicRow(array $row): array
     {
