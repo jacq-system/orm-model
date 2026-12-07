@@ -31,7 +31,6 @@ class CountryRepository extends ServiceEntityRepository
      * how names compare, so it should be a Unicode aware one such as
      * `utf8mb4_uca1400_ai_ci` or `utf8mb4_unicode_ci`.
      *
-     * @return list<array{id:int,name:?string,nameGerman:?string,isoAlpha2:?string}>
      */
     public function getPublicAll(): array
     {
@@ -46,7 +45,6 @@ class CountryRepository extends ServiceEntityRepository
     /**
      * One country published through the public API, null if it does not exist.
      *
-     * @return array{id:int,name:?string,nameGerman:?string,isoAlpha2:?string}|null
      */
     public function getPublicById(int $countryId): ?array
     {
@@ -71,7 +69,6 @@ class CountryRepository extends ServiceEntityRepository
     /**
      * @param array<string,mixed> $row
      *
-     * @return array{id:int,name:?string,nameGerman:?string,isoAlpha2:?string}
      */
     private function normalizePublicRow(array $row): array
     {

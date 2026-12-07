@@ -53,7 +53,6 @@ class HerbCollectionRepository extends ServiceEntityRepository
      * compare, so it should be a Unicode aware one such as
      * `utf8mb4_uca1400_ai_ci` or `utf8mb4_unicode_ci`.
      *
-     * @return list<array{id:int,name:string,shortName:string,description:?string}>
      */
     public function getPublicByInstitution(int $institutionId): array
     {
@@ -69,7 +68,6 @@ class HerbCollectionRepository extends ServiceEntityRepository
      * One subcollection of one institution published through the public API,
      * null if the subcollection does not exist or belongs to another institution.
      *
-     * @return array{id:int,name:string,shortName:string,description:?string}|null
      */
     public function getPublicByInstitutionAndId(int $institutionId, int $collectionId): ?array
     {
@@ -97,7 +95,6 @@ class HerbCollectionRepository extends ServiceEntityRepository
     /**
      * @param array<string,mixed> $row
      *
-     * @return array{id:int,name:string,shortName:string,description:?string}
      */
     private function normalizePublicRow(array $row): array
     {

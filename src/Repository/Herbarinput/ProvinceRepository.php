@@ -29,7 +29,6 @@ class ProvinceRepository extends ServiceEntityRepository
      * how names compare, so it should be a Unicode aware one such as
      * `utf8mb4_uca1400_ai_ci` or `utf8mb4_unicode_ci`.
      *
-     * @return list<array{id:int,countryId:?int,name:?string,localName:?string,code:?string}>
      */
     public function getPublicAll(): array
     {
@@ -44,7 +43,6 @@ class ProvinceRepository extends ServiceEntityRepository
     /**
      * All provinces of one country published through the public API.
      *
-     * @return list<array{id:int,countryId:?int,name:?string,localName:?string,code:?string}>
      */
     public function getPublicByCountry(int $countryId): array
     {
@@ -62,7 +60,6 @@ class ProvinceRepository extends ServiceEntityRepository
     /**
      * One province published through the public API, null if it does not exist.
      *
-     * @return array{id:int,countryId:?int,name:?string,localName:?string,code:?string}|null
      */
     public function getPublicById(int $provinceId): ?array
     {
@@ -87,7 +84,6 @@ class ProvinceRepository extends ServiceEntityRepository
     /**
      * @param array<string,mixed> $row
      *
-     * @return array{id:int,countryId:?int,name:?string,localName:?string,code:?string}
      */
     private function normalizePublicRow(array $row): array
     {
