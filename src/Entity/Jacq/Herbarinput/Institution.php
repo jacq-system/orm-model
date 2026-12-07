@@ -47,6 +47,17 @@ class Institution
     //    #[ORM\OneToOne(targetEntity: IiifDefinition::class, mappedBy: 'institution')]
     //    protected(set) ?IiifDefinition $iiifDefinition = null;
 
+    /**
+     * Title of the dataset provided by this institution, used as public name of the institution.
+     */
+    #[ORM\Column(name: 'DatasetTitle', nullable: true)]
+    public protected(set) ?string $datasetTitle = null;
+
+    /**
+     * International (herbarium) code of the institution, e.g. "B", "W".
+     */
+    #[ORM\Column(name: 'supplier_organisation_code', nullable: true)]
+    public protected(set) ?string $supplierOrganisationCode = null;
 
     /**
          * @var Collection<int, HerbCollection>

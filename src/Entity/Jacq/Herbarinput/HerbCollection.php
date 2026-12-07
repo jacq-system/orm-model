@@ -24,6 +24,12 @@ class HerbCollection
     #[ORM\Column(name: 'coll_short_prj')]
     public protected(set) string $collShortPrj;
 
+    /**
+     * Human readable description of the collection, e.g. "Spermatophytes".
+     */
+    #[ORM\Column(name: 'coll_descr', nullable: true)]
+    public protected(set) ?string $description = null;
+
     #[ORM\Column(name: 'coll_short')]
     public protected(set) string $collShort;
 
