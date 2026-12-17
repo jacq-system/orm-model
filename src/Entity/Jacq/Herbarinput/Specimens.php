@@ -37,6 +37,9 @@ class Specimens
     #[ORM\Column(name: 'series_number')]
     public protected(set) ?string $seriesNumber;
 
+    /**
+     * facultative - an older number from a former collection, not to be misplaced with the relation HerbCollection
+     */
     #[ORM\Column(name: 'CollNummer')]
     public protected(set) ?string $collectionNumber = null;
 

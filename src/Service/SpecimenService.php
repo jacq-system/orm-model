@@ -398,7 +398,6 @@ readonly class SpecimenService extends BaseService
      */
     public function getJACQ(Specimens $specimen): array
     {
-        //TODO - using german terms as identifiers - but probably nobody use this service
 
         if ($specimen->image || $specimen->imageObservation) {
             $firstImageLink = $this->jacqNetworkService->generateUrl(JacqRoutesNetwork::services_rest_images_show, (string)$specimen->id);
@@ -417,6 +416,7 @@ readonly class SpecimenService extends BaseService
                 'jacq:epithet' => $specimen->species->epithetSpecies?->name,
                 'jacq:HerbNummer' => $specimen->herbNumber,
                 'jacq:CollNummer' => $specimen->collectionNumber,
+                'jacq:subcollectionId' => $specimen->herbCollection->id,
                 'jacq:observation' => $specimen->observation ? '1' : '0',
                 'jacq:taxon_alt' => $specimen->taxonAlternative,
                 'jacq:Fundort' => $specimen->locality,
