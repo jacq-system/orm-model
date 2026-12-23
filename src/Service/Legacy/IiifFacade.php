@@ -151,6 +151,9 @@ readonly class IiifFacade
                         }
                         break;
                     case 'herbNumber':  // use HerbNummer with removed hyphens and spaces, options are :num and/or :reformat
+                        if ($specimen->herbNumber === null) { // hotfix for Marcus WU
+                                break;
+                            }
                         $imageDefinition = $this->imageDefinitionRepository->getImageDefiniton($specimen->herbCollection->institution);
                         $HerbNummer = str_replace(['-', ' '], '', $specimen->herbNumber); // remove hyphens and spaces
                         // first check subtoken :num
